@@ -4,6 +4,16 @@
              xmlns:local="clr-namespace:GreenSteam"
              StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/SolidColor.xaml"/>
+                <ResourceDictionary Source="/Styles/TextBoxStyle.xaml"/>
+                <ResourceDictionary Source="/Styles/CustomMainButtonStyle.xaml"/>
+                <ResourceDictionary Source="/Styles/DialogButtonStyle.xaml"/>
+                <ResourceDictionary Source="/Styles/StandartLanbleStyle.xaml"/>
+                <ResourceDictionary Source="/Styles/CloseButton.xaml"/>
+                <ResourceDictionary Source="/Styles/StatndartButtonStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

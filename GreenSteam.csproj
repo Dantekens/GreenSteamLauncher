@@ -12,6 +12,7 @@
     <Folder Include="ViewModels\" />
     <Folder Include="Models\" />
     <Folder Include="Services\" />
+    <Folder Include="Views\Dialog\" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="GreenSteam.Views.Components.Title"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GreenSteam.Views.Components"
+             mc:Ignorable="d" 
+             Background="{StaticResource Title.Static.Background}" MouseLeftButtonDown="CustomMouseLeftButtonDown">
+    
+    <Grid >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left">
+            <Image Source="/resorse/images/пкуутыеуфь.jpg" Height="30" Width="30" Margin="25,0,0,2"/>
+            <TextBlock Text="GreenSteam" Foreground="{StaticResource TextBlock.Static.Foreground}" VerticalAlignment="Center" Margin="22,0,0,2"/>
+            <TextBlock Text="v 0.0.1" Foreground="{StaticResource TextBlock.Static.Foreground}" VerticalAlignment="Top" Margin="20,32,0,0"/>
+
+        </StackPanel>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="25"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0"  Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource CustomStandartButton}" Content="—" Click="MinimizeButton_Click" Width="35"/>
+                <Button Style="{StaticResource CustomStandartButton}" x:Name="MaximizeButton" Content="▢" Click="MaximizeButton_Click"  Width="35" Margin="10,0,10,0" />
+                <Button  Style="{StaticResource CloseButton}" Click="CloseButton_Click" Content="✕" Width="35"/>
+
+            </StackPanel>
+        </Grid>
+        
+    </Grid>
+</UserControl>
