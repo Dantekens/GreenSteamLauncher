@@ -11,7 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace GreenSteam.Views.Components
+namespace GreenSteam.Views.Pages
 {
     /// <summary>
     /// Логика взаимодействия для DetailGame.xaml

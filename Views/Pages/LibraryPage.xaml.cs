@@ -10,17 +10,24 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Collections.ObjectModel;
 
 namespace GreenSteam.Views.Pages
 {
     /// <summary>
     /// Логика взаимодействия для LibraryPage.xaml
     /// </summary>
+    
     public partial class LibraryPage : UserControl
     {
+       
         public LibraryPage()
         {
+            
+            
             InitializeComponent();
+            
+           
         }
     }
 }

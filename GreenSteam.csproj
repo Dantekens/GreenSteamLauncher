@@ -9,10 +9,26 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="ViewModels\" />
+    <None Remove="resorse\images\Logo.png" />
+    <None Remove="resorse\images\LogoName.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Animation\AnimationDetails.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Models\" />
     <Folder Include="Services\" />
     <Folder Include="Views\Dialog\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Animation\AnimationDetails.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Resource>
+    <Resource Include="resorse\images\Logo.png" />
+    <Resource Include="resorse\images\LogoName.png" />
   </ItemGroup>
 
 </Project>

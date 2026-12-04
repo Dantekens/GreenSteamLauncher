@@ -13,9 +13,11 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left">
-            <Image Source="/resorse/images/пкуутыеуфь.jpg" Height="30" Width="30" Margin="25,0,0,2"/>
-            <TextBlock Text="GreenSteam" Foreground="{StaticResource TextBlock.Static.Foreground}" VerticalAlignment="Center" Margin="22,0,0,2"/>
-            <TextBlock Text="v 0.0.1" Foreground="{StaticResource TextBlock.Static.Foreground}" VerticalAlignment="Top" Margin="20,32,0,0"/>
+            <Image Source="pack://application:,,,/resorse/images/LogoName.png"
+       Width="100"
+       Height="50"
+       Stretch="Uniform"/>
+            <TextBlock Text="v 0.0.1 (beta)" Foreground="{StaticResource TextBox.Static.V2.Foreground}" VerticalAlignment="Top" Margin="20,32,0,0"/>
 
         </StackPanel>
         <Grid Grid.Column="1">

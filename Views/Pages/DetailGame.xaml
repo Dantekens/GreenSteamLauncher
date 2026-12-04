@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="GreenSteam.Views.Pages.DetailGame"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GreenSteam.Views.Pages"
+             mc:Ignorable="d" 
+             Background="{StaticResource DetailsGame.Static.Background}"
+             >
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <Image DockPanel.Dock="Left" Source="{Binding SelectedGame.ImagePath}" Height="80" Width="80" Margin="10"/>
+            <TextBlock DockPanel.Dock="Left" Foreground="{StaticResource TextBlock.Static.Foreground}" 
+               VerticalAlignment="Center" Margin="5,0" FontSize="20"  Text="{Binding SelectedGame.Name}"/>
+            <Button Style="{StaticResource CustomStandartButton}" DockPanel.Dock="Right" Content="@" Width="20" Height="20" Margin="0,0,15,0"/>
+        </DockPanel>
+        <StackPanel Grid.Row="1" >
+            <Button Style="{StaticResource GameButton}" Width="auto" Height="auto" Content="Играть" Margin="8" FontSize="30" />
+            <Grid Margin="6,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" >
+                    <TextBlock  Foreground="{StaticResource TextBlock.Static.Foreground}" Margin="0,10" Text="Фаил"/>
+                    <TextBlock  Foreground="{StaticResource TextBlock.Static.Foreground}" Margin="0,10" Text="Путь"/>
+                    <TextBlock  Foreground="{StaticResource TextBlock.Static.Foreground}" Margin="0,10" Text="Добавлена"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock  Foreground="{StaticResource TextBlock.Static.Foreground}" Margin="0,10"  Text="{Binding SelectedGame.Name}"/>
+                    <TextBlock  Foreground="{StaticResource TextBlock.Static.Foreground}" Margin="0,10" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"  Text="{Binding SelectedGame.Path}"/>
+                    <TextBlock  Foreground="{StaticResource TextBlock.Static.Foreground}" Margin="0,10"   Text="ppp"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

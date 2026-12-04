@@ -12,15 +12,15 @@
             <ColumnDefinition Width="300"/>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0" Orientation="Horizontal"  Margin="60,16,0,0" HorizontalAlignment="Left">
-            <TextBlock Foreground="{StaticResource TextBlock.Static.Foreground}" Text="Все готово" />
+            <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Text="Все готово" />
 
         </StackPanel>
        
 
         <StackPanel Grid.Column="1"  Orientation="Horizontal"  Margin="0,16,50,0" HorizontalAlignment="Right">
-            <TextBlock Foreground="{StaticResource TextBlock.Static.Foreground}" Text="Найденые игры" />
+            <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Text="Найденые игры" />
             <Border Width="2" Background="#3D4450" Margin="10,0"/>
-            <TextBlock Foreground="{StaticResource TextBlock.Static.Foreground}" Text="Избраные" />
+            <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Text="Избраные" />
         </StackPanel>
         
 

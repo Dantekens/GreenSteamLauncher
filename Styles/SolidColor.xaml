@@ -3,35 +3,51 @@
     
     <!--Color button-->
     <SolidColorBrush x:Key="Button.Static.Background" Color="Transparent"/>
-    <SolidColorBrush x:Key="Button.Static.Game.Background" Color="#7960D8"/>
+    <SolidColorBrush x:Key="Button.Static.Game.Background" Color="#83E83D"/>
     <SolidColorBrush x:Key="Button.Static.Border" Color="Transparent"/>
-    <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#8C74E8"/>
-    <SolidColorBrush x:Key="Button.MouseOver.Close.Background" Color="#C42B1C"/>
-    <SolidColorBrush x:Key="Button.MouseOver.Dialog.Background" Color="#39304F"/>
-    <SolidColorBrush x:Key="Button.MouseOver.Game.Background" Color="#8C74E8"/>
+    <SolidColorBrush x:Key="Button.Static.Close.Background" Color="#151A15"/>
+    <SolidColorBrush x:Key="Button.Static.Dialog.Background" Color="Transparent"/>
+
+    <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#9AF65B"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Close.Background" Color="#A62D38"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Dialog.Background" Color="#253025"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Game.Background" Color="#9AF65B"/>
     <SolidColorBrush x:Key="Button.MouseOver.Border" Color="Transparent"/>
-    <SolidColorBrush x:Key="Button.Pressed.Background" Color="#654CC2"/>
-    <SolidColorBrush x:Key="Button.Pressed.Game.Background" Color="#654CC2"/>
-    <SolidColorBrush x:Key="Button.Pressed.Dialog.Background" Color="#654CC2"/>
+
+    <SolidColorBrush x:Key="Button.Pressed.Background" Color="#5EBB25"/>
+    <SolidColorBrush x:Key="Button.Pressed.Game.Background" Color="#5EBB25"/>
+    <SolidColorBrush x:Key="Button.Pressed.Dialog.Background" Color="#2C4024"/>
     <SolidColorBrush x:Key="Button.Pressed.Border" Color="Transparent"/>
-    <SolidColorBrush x:Key="Button.Pressed.Close.Background" Color="#C42B1C"/>
+    <SolidColorBrush x:Key="Button.Pressed.Close.Background" Color="#761C26"/>
+    
     <SolidColorBrush x:Key="Button.Disabled.Background" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Disabled.Border" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="White"/>
+    <SolidColorBrush x:Key="Button.Disabled.Main.Foreground" Color="#101310"/>
+    <SolidColorBrush x:Key="Button.Disabled.Close.Foreground" Color="#5EBB25"/>
     <!--Color bacgroud component-->
-    <SolidColorBrush x:Key="Title.Static.Background" Color="#22232D"/>
-    <SolidColorBrush x:Key="NavigationDrawer.Static.Background" Color="#1C1D26"/>
-    <SolidColorBrush x:Key="Footer.Static.Background" Color="#22232D"/>
-    <SolidColorBrush x:Key="DetailsGame.Static.Background" Color="#22242e"/>
-    <SolidColorBrush x:Key="LibraryGame.Static.Background" Color="#14151c"/>
+    <SolidColorBrush x:Key="Title.Static.Background" Color="#151A15"/>
+    <SolidColorBrush x:Key="NavigationDrawer.Static.Background" Color="#191E19"/>
+    <SolidColorBrush x:Key="Footer.Static.Background" Color="#151A15"/>
+    <SolidColorBrush x:Key="DetailsGame.Static.Background" Color="#191E19"/>
+    <SolidColorBrush x:Key="LibraryGame.Static.Background" Color="#101310"/>
     <!--Color TextBOX-->
     <SolidColorBrush x:Key="TextBox.Static.Border" Color="Transparent"/>
-    <SolidColorBrush x:Key="TextBox.Static.Foreground" Color="White"/>
+    <SolidColorBrush x:Key="TextBox.Static.Foreground" Color="#E6F0E3"/>
+    <SolidColorBrush x:Key="TextBox.Static.V2.Foreground" Color="#899787"/>
     <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#22232D"/>
     <SolidColorBrush x:Key="TextBox.MouseOver.Background" Color="#1C1D26"/>
-    <SolidColorBrush x:Key="TextBox.Static.Background" Color="#1C1D26"/>
+    <SolidColorBrush x:Key="TextBox.Static.Background" Color="#222922"/>
     <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#22232D"/>
     <!--Color Text-->
     <SolidColorBrush x:Key="Lable.Static.Foreground" Color="White"/>
     <SolidColorBrush x:Key="TextBlock.Static.Foreground" Color="White"/>
+    <!--Color ListBoxItem-->
+
+    <SolidColorBrush x:Key="ListBoxItem.Static.Background" Color="#202420"/>
+
+    <SolidColorBrush x:Key="ListBoxItem.MouseOver.Background" Color="#2C352C"/>
+
+    <SolidColorBrush x:Key="ListBoxItem.Selected.Background" Color="#394B32"/>
+    <SolidColorBrush x:Key="ListBoxItem.Selected.Border" Color="#75B022"/>
 </ResourceDictionary>

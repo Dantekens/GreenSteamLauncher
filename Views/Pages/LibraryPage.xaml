@@ -4,38 +4,53 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:GreenSteam.Views.Pages"
+             xmlns:vm="clr-namespace:GreenSteam.ViewModels"
+             
              mc:Ignorable="d" 
-            Background="{StaticResource LibraryGame.Static.Background}">
+            Background="{StaticResource LibraryGame.Static.Background}"
+             >
+    <UserControl.DataContext>
+        <vm:LibraryTest/>
+    </UserControl.DataContext>
   
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="AUTO"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <StackPanel Grid.Column="0" Orientation="Horizontal">
-            <StackPanel>
-                <TextBlock/>
-                <TextBlock/>
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Left" Margin="25,10">
+                <TextBlock  Foreground="{StaticResource TextBlock.Static.Foreground}" Margin="0,0,0,4" Text="Библиотека " FontSize="25"/>
+                <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Text="найдено игр" FontSize="10"/>
             </StackPanel>
-            <TextBox Style="{DynamicResource TextBoxStyle1}" Text="начать поиск"/>
-            <Button Style="{StaticResource GameButton}"/>
-        </StackPanel>
-        <ListBox Grid.Column="1" Background="Transparent">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel Orientation="Horizontal">
-                        <Button/>
-                        <Image/>
-                        <StackPanel>
-                            <TextBlock/>
-                            <TextBlock/>
-                            
-                        </StackPanel>
-                        <Button/>
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox> 
+            <TextBox Style="{StaticResource TextBoxStyle}"  Tag="поиск игры" Text="" Width="200" />
+            <Button Style="{StaticResource GameButton}" DockPanel.Dock="Right" Margin="44,10" Width="180" Content="найти игру"/>
+        </DockPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <local:DetailGame Grid.Column="1" Style="{StaticResource animationDetails}"/>
+            <ListBox Grid.Column="0" Background="Transparent" ItemContainerStyle="{StaticResource GameItemStyle}" HorizontalContentAlignment="Stretch" SelectedItem="{Binding SelectedGame,Mode=TwoWay}" ItemsSource="{Binding games}" >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel LastChildFill="False">
+                            <Button DockPanel.Dock="Left" Height="20" Width="20" Margin="6,0"/>
+                            <Image DockPanel.Dock="Left" Margin="16,0" Height="50" Width="50" Source="{Binding ImagePath}"/>
+                            <StackPanel DockPanel.Dock="Left">
+                                <TextBlock  Text="{Binding Name}" Margin="0,0,0,6" FontSize="16" Foreground="{StaticResource TextBlock.Static.Foreground}"/>
+                                <TextBlock Text="{Binding Path}" FontSize="10" Foreground="{StaticResource TextBox.Static.V2.Foreground}"/>
+
+                            </StackPanel>
+                            <Button DockPanel.Dock="Right" Width="100" Margin="10,6"  Style="{StaticResource GameButton}" />
+                        </DockPanel>
+
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+        
         
     </Grid>
 </UserControl>
