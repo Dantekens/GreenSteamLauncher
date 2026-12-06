@@ -6,10 +6,14 @@
         xmlns:local="clr-namespace:GreenSteam"
         xmlns:components="clr-namespace:GreenSteam.Views.Components"
          xmlns:page="clr-namespace:GreenSteam.Views.Pages"
+        xmlns:vm="clr-namespace:GreenSteam.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="750" Width="1200"
         WindowStyle="None" >
-    <Grid>
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+        <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
@@ -23,7 +27,7 @@
             </Grid.ColumnDefinitions>
             <components:NavigationDrawer Grid.Column="0"/>
             
-            <page:LibraryPage Grid.Column="1"/>
+            <page:LibraryPage Grid.Column="1" DataContext="{Binding Library}"/>
         </Grid>
         <components:Footer Grid.Row="2"/>
     </Grid>

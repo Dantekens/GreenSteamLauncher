@@ -4,14 +4,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:GreenSteam.Views.Pages"
-             xmlns:vm="clr-namespace:GreenSteam.ViewModels"
+             
              
              mc:Ignorable="d" 
             Background="{StaticResource LibraryGame.Static.Background}"
              >
-    <UserControl.DataContext>
-        <vm:LibraryTest/>
-    </UserControl.DataContext>
+   
   
     <Grid>
         <Grid.RowDefinitions>
@@ -24,7 +22,7 @@
                 <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Text="найдено игр" FontSize="10"/>
             </StackPanel>
             <TextBox Style="{StaticResource TextBoxStyle}"  Tag="поиск игры" Text="" Width="200" />
-            <Button Style="{StaticResource GameButton}" DockPanel.Dock="Right" Margin="44,10" Width="180" Content="найти игру"/>
+            <Button Style="{StaticResource GameButton}" Command="{Binding AddGameFromDirectoryCommand}" DockPanel.Dock="Right" Margin="44,10" Width="180" Content="найти игру"/>
         </DockPanel>
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
@@ -32,12 +30,21 @@
                 <ColumnDefinition Width="auto"/>
             </Grid.ColumnDefinitions>
             <local:DetailGame Grid.Column="1" Style="{StaticResource animationDetails}"/>
-            <ListBox Grid.Column="0" Background="Transparent" ItemContainerStyle="{StaticResource GameItemStyle}" HorizontalContentAlignment="Stretch" SelectedItem="{Binding SelectedGame,Mode=TwoWay}" ItemsSource="{Binding games}" >
+            <ListBox Grid.Column="0" Background="Transparent" ItemContainerStyle="{StaticResource GameItemStyle}" HorizontalContentAlignment="Stretch" SelectedItem="{Binding SelectGame,Mode=TwoWay}" ItemsSource="{Binding _GameView}" >
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <DockPanel LastChildFill="False">
-                            <Button DockPanel.Dock="Left" Height="20" Width="20" Margin="6,0"/>
-                            <Image DockPanel.Dock="Left" Margin="16,0" Height="50" Width="50" Source="{Binding ImagePath}"/>
+                            <Button Style="{StaticResource FavoritButtonStyle}" Command="{Binding DataContext.FavoriteCommand,RelativeSource= {RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}"  DockPanel.Dock="Left" Height="24" Width="24" Margin="6,0">
+                                <Path Width="20"
+                                      Height="20"
+                                      Stretch="Uniform"
+                                      StrokeThickness="1.5"
+                                      Style="{StaticResource FavoritPathStyle}"
+                                      Data="M12,2 L15,9 L22,9 L17,14
+                                            L19,22 L12,17 L5,22 L7,14
+                                            L2,9 L9,9 Z"/>          
+                            </Button>
+                            <Image DockPanel.Dock="Left" Margin="16,0" Height="50" Width="50" Source="{Binding PathIcon}"/>
                             <StackPanel DockPanel.Dock="Left">
                                 <TextBlock  Text="{Binding Name}" Margin="0,0,0,6" FontSize="16" Foreground="{StaticResource TextBlock.Static.Foreground}"/>
                                 <TextBlock Text="{Binding Path}" FontSize="10" Foreground="{StaticResource TextBox.Static.V2.Foreground}"/>
