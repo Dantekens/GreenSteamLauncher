@@ -6,15 +6,10 @@ using System.Text;
 
 namespace GreenSteam.ViewModels
 {
-    public class Game
+    
+    class LibraryTest 
     {
-        public string Name { get; set; }
-        public string Path { get; set; }
-        public string ImagePath { get; set; }
-    }
-    class LibraryTest : BaseViwModel
-    {
-        public ObservableCollection<Game> games { get; set; } = new(){
+       /* public ObservableCollection<Game> games { get; set; } = new(){
         new Game
         {
             Name = "Minecraft",
@@ -48,6 +43,6 @@ namespace GreenSteam.ViewModels
             }
         }
 
-        public bool IsDetailsOpen => SelectedGame != null;
+        public bool IsDetailsOpen => SelectedGame != null;*/
     }
 }

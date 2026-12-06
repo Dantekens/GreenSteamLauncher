@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GreenSteam.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -6,20 +7,8 @@ using System.Text;
 
 namespace GreenSteam.ViewModels
 {
-    class BaseViwModel : INotifyPropertyChanged
+    class BaseViewModel : ObservableObject
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged<T>(T oldObject,ref T newObdject, [CallerMemberName]string? propertyName = null)
-        {
-            if (object.Equals(oldObject, newObdject)) return;
-            newObdject = oldObject;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(propertyName));
-        }
+        
     }
 }

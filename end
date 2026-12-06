@@ -1,0 +1,29 @@
+[33mcommit 7c6630b263e1486a53f43fbd94343b33fa84ba92[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdevelop[m[33m, [m[1;31morigin/develop[m[33m)[m
+Author: Dalina <sdiscord68@gmail.com>
+Date:   Sat Dec 5 02:16:17 2026 +0600
+
+    почти доделал интерфейс и добавил анимацию и тест логику для проверки работы
+
+[33mcommit d396533b1a3aa38e724ec37810bbd56579278838[m
+Author: Dalina <sdiscord68@gmail.com>
+Date:   Fri Dec 4 03:10:59 2026 +0600
+
+    разметил интерфейс  написал пару стилей и расширил структур
+
+[33mcommit 480ab7aad3eb25dfc0c21b88855607a6b7b7fa90[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: Dalina <sdiscord68@gmail.com>
+Date:   Thu Dec 3 21:57:04 2026 +0600
+
+    rerefactor: organize project structur
+
+[33mcommit 6f65648a5076e89ba482212e5d3417060d843b68[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: goble <goble@DESKTOP-EP7DHFJ>
+Date:   Thu Dec 3 21:30:18 2026 +0600
+
+    Добавьте файлы проекта.
+
+[33mcommit 14d25fb7dfa2ed535ee5c99a4f452927a3279139[m
+Author: goble <goble@DESKTOP-EP7DHFJ>
+Date:   Thu Dec 3 21:30:16 2026 +0600
+
+    Добавить .gitattributes, .gitignore и README.md.
