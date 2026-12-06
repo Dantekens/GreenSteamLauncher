@@ -8,11 +8,13 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/SolidColor.xaml"/>
+                <ResourceDictionary Source="/Styles/FavoritPathStyle.xaml"/>
+                <ResourceDictionary Source="/Styles/FavoritButtonStyle.xaml"/>
                 <ResourceDictionary Source="/Animation/AnimationDetails.xaml"/>
                 <ResourceDictionary Source="/Styles/TextBoxStyle.xaml"/>
                 <ResourceDictionary Source="/Styles/ListBoxItemStyle.xaml"/>
                 <ResourceDictionary Source="/Styles/CustomMainButtonStyle.xaml"/>
-                <ResourceDictionary Source="/Styles/DialogButtonStyle.xaml"/>
+                <ResourceDictionary Source="/Styles/DetailButtonStyle.xaml"/>
                 <ResourceDictionary Source="/Styles/StandartLanbleStyle.xaml"/>
                 <ResourceDictionary Source="/Styles/CloseButton.xaml"/>
                 <ResourceDictionary Source="/Styles/StatndartButtonStyle.xaml"/>

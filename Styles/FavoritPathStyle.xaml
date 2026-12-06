@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="FavoritPathStyle" TargetType="Path">
+        <Setter Property="Fill" Value="Transparent"/>
+        <Setter Property="Stroke" Value="#A1A1B0"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsFavorit}" Value="true">
+                <Setter Property="Fill" Value="#FFD700"/>
+                <Setter Property="Stroke" Value="#FFD700"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

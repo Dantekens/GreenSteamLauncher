@@ -3,24 +3,28 @@
     
     <!--Color button-->
     <SolidColorBrush x:Key="Button.Static.Background" Color="Transparent"/>
+    <SolidColorBrush x:Key="Button.Static.Favorit.Background" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Static.Game.Background" Color="#83E83D"/>
     <SolidColorBrush x:Key="Button.Static.Border" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Static.Close.Background" Color="#151A15"/>
     <SolidColorBrush x:Key="Button.Static.Dialog.Background" Color="Transparent"/>
 
     <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#9AF65B"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Favorit.Background" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.MouseOver.Close.Background" Color="#A62D38"/>
     <SolidColorBrush x:Key="Button.MouseOver.Dialog.Background" Color="#253025"/>
     <SolidColorBrush x:Key="Button.MouseOver.Game.Background" Color="#9AF65B"/>
     <SolidColorBrush x:Key="Button.MouseOver.Border" Color="Transparent"/>
 
     <SolidColorBrush x:Key="Button.Pressed.Background" Color="#5EBB25"/>
+    <SolidColorBrush x:Key="Button.Pressed.Favorit.Background" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Pressed.Game.Background" Color="#5EBB25"/>
     <SolidColorBrush x:Key="Button.Pressed.Dialog.Background" Color="#2C4024"/>
     <SolidColorBrush x:Key="Button.Pressed.Border" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Pressed.Close.Background" Color="#761C26"/>
     
     <SolidColorBrush x:Key="Button.Disabled.Background" Color="Transparent"/>
+    <SolidColorBrush x:Key="Button.Disabled.Favorit.Background" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Disabled.Border" Color="Transparent"/>
     <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="White"/>
     <SolidColorBrush x:Key="Button.Disabled.Main.Foreground" Color="#101310"/>
