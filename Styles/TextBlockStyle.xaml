@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="TextBlockStyle" TargetType="TextBlock">
+        <Setter Property="Text" Value=""/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding DataContext.isDowlGame,RelativeSource={RelativeSource AncestorType=Window}}" Value="true">
+                <Setter Property="Text" Value="идет поиск игры..."/>
+
+            </DataTrigger>
+        </Style.Triggers>
+        
+    </Style>
+</ResourceDictionary>

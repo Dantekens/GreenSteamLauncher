@@ -19,8 +19,10 @@
 
         <StackPanel Grid.Column="1"  Orientation="Horizontal"  Margin="0,16,50,0" HorizontalAlignment="Right">
             <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Text="Найденые игры" />
+            <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Margin="2,0" Text="{Binding DataContext.GamesCount,RelativeSource={RelativeSource AncestorType=Window}}" />
             <Border Width="2" Background="#3D4450" Margin="10,0"/>
             <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Text="Избраные" />
+            <TextBlock Foreground="{StaticResource TextBox.Static.V2.Foreground}" Margin="2,0" Text="{Binding DataContext.FavoriteGamesCount,RelativeSource={RelativeSource AncestorType=Window}}" />
         </StackPanel>
         
 

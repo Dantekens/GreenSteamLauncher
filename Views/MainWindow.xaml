@@ -25,7 +25,7 @@
                 <ColumnDefinition Width="220" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <components:NavigationDrawer Grid.Column="0"/>
+            <components:NavigationDrawer Grid.Column="0" DataContext="{Binding NavigationDrawerViewModel}"/>
             
             <page:LibraryPage Grid.Column="1" DataContext="{Binding Library}"/>
         </Grid>

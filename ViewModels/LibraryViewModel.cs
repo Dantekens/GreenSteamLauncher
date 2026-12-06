@@ -2,7 +2,10 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using System.Text;
+using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 using GreenSteam.Models;
@@ -15,14 +18,18 @@ namespace GreenSteam.ViewModels
     class LibraryViewModel : BaseViewModel
     {
         //обработчики на  кнопки 
-        public ICommand AddGameFromDirectoryCommand { get; }
+       
+        public ICommand StartGameCommand { get; }
         public ICommand CloseDetailViewCommand { get; }
-        public ICommand FavoriteCommand { get; }
+        public ICommand SearchGameCommand { get; }
+
+
         public LibraryViewModel()
         {
-            AddGameFromDirectoryCommand = new RelayCommand(InitGameDirectory_Click);
+           // SearchGameCommand = new RelayCommand(SearchGame_Click);
+            StartGameCommand = new RelayCommand(StartGame_Click);
              CloseDetailViewCommand = new RelayCommand(CloseDetailGame_Click);
-            FavoriteCommand = new RelayCommand(Favorite_Click);
+            
             _GameView = CollectionViewSource.GetDefaultView(_ListAllGame);
         }
         public Game? _selectGame;
@@ -40,6 +47,25 @@ namespace GreenSteam.ViewModels
                 OnPropertyChanged(nameof(isOpenDetailGame));
             }
         }
+        private string test;
+        public string SearchQuery { get => test; 
+            set 
+            {
+                test = value;
+                SearchGame_Click(value);
+            }  }
+
+
+        private void SearchGame_Click(string search)
+        {
+            if(string.IsNullOrWhiteSpace(search)) {
+                ViewAllGame();
+                return;
+            }
+            
+           
+            CustomFilterColection(game => game.Name.StartsWith(search, StringComparison.OrdinalIgnoreCase));
+        }
 
         public void CustomFilterColection(Predicate<Game> filter) => _GameView.Filter = obj => obj is Game game && filter(game);
         public void ViewFavoritGame() => CustomFilterColection(game => game.IsFavorit);
@@ -50,34 +76,37 @@ namespace GreenSteam.ViewModels
             
             SelectGame = null;
         }
-        private async void InitGameDirectory_Click(object? parameter)
+       
+       
+        private  void StartGame_Click(object? parameter)
         {
-            var dialog = new OpenFolderDialog
+            if(parameter is Game game)
             {
-                Title = "выберете папку"
-            };
+                if (Path.Exists(game.Path) && Path.Exists(Path.GetDirectoryName(game.Path)))
+                {
+                    try
+                    {
+                        Process.Start(new ProcessStartInfo
+                        {
+                            FileName = game.Path,
+                            WorkingDirectory = Path.GetDirectoryName(game.Path),
+                            UseShellExecute = true
+                        });
+                    }
+                    catch(Win32Exception ex)
+                    {
+                        MessageBox.Show(ex.Message,"Error",MessageBoxButton.OK,MessageBoxImage.Error);
+                    }
+                   
+                }
+                else
+                {
+                    MessageBox.Show("Ненайден фаил или директория", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                
 
-            if (dialog.ShowDialog() != true) return;
-
-
-            GameScannerService scan = new GameScannerService();
-            List<Game> scannedGames = await Task.Run(() => scan.ScanningDirectory(dialog.FolderName));
-
-            _ListAllGame.Clear();
-
-            foreach (Game game in scannedGames)
-            {
-                _ListAllGame.Add(game);
             }
-            _GameView.Refresh();
-        }
-        private void Favorite_Click(object? parameter)
-        {
-           if(parameter is Game game)
-            {
-                game.IsFavorit = !game.IsFavorit;
-                _GameView.Refresh();
-            }
+            
         }
 
     }

@@ -15,7 +15,7 @@
 
        
         <StackPanel Grid.Row="0">
-            <Button Style="{StaticResource DialogButtonStyle}" Width="220" Height="40" HorizontalContentAlignment="Left">
+            <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.ViewAllGame, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <Viewbox Width="20" Height="20" Margin="14,0,12,0" VerticalAlignment="Center">
                         <Canvas Width="24" Height="24">
@@ -32,7 +32,7 @@
                 </StackPanel>
             </Button>
 
-            <Button Style="{StaticResource DialogButtonStyle}" Width="220" Height="40" HorizontalContentAlignment="Left">
+            <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.ViewFavoritGame, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <Viewbox Width="20" Height="20" Margin="14,0,12,0">
                         <Path Data="M12,2 L15,8.5 L22,9.5
@@ -55,7 +55,7 @@
 
         
         <StackPanel Grid.Row="1" VerticalAlignment="Top">
-            <Button Style="{StaticResource DialogButtonStyle}" Width="220" Height="40" HorizontalContentAlignment="Left">
+            <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.AddGameFromDirectoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <Viewbox Width="20" Height="20" Margin="14,0,12,0" VerticalAlignment="Center">
                         <Canvas Width="24" Height="24">
@@ -72,7 +72,7 @@
                 </StackPanel>
             </Button>
 
-            <Button Style="{StaticResource DialogButtonStyle}" Width="220" Height="40" HorizontalContentAlignment="Left">
+            <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.AddGameCommand, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <Viewbox Width="20" Height="20" Margin="14,0,12,0" VerticalAlignment="Center">
                         <Canvas Width="24" Height="24">

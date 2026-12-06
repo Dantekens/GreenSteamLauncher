@@ -8,6 +8,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/SolidColor.xaml"/>
+                <ResourceDictionary Source="/Styles/TextBlockStyle.xaml"/>
                 <ResourceDictionary Source="/Styles/FavoritPathStyle.xaml"/>
                 <ResourceDictionary Source="/Styles/FavoritButtonStyle.xaml"/>
                 <ResourceDictionary Source="/Animation/AnimationDetails.xaml"/>

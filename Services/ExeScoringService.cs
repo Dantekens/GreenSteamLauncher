@@ -10,8 +10,10 @@ using System.Linq;
 
 namespace GreenSteam.Services
 {
+    //система  балов  для ехе файлов 
     static class ExeScoringService
     {
+        //проверяет  являеться ли это графическим приложением
         static public ScanExeFile IsGniFile(this ScanExeFile exeFile)
         {
             try
@@ -29,6 +31,7 @@ namespace GreenSteam.Services
            
 
         }
+        //проверяет информацию ехе  файла  по метаданным
         static public ScanExeFile IsValidInfoFile(this ScanExeFile exeFile, FileVersionInfo info) 
         {
             if(!string.IsNullOrEmpty(info.CompanyName)) exeFile.source += 5;
@@ -37,6 +40,7 @@ namespace GreenSteam.Services
             if(string.Equals(exeFile.nameParent,info.ProductName,StringComparison.OrdinalIgnoreCase)) exeFile.source += 30;
             return exeFile;
         }
+        //проверяет  название  файла  с названием папки
         static public ScanExeFile IsValidNameFile(this ScanExeFile exeFile)
         {
            
@@ -44,6 +48,7 @@ namespace GreenSteam.Services
             if (string.Equals(exeFile.nameParent,nameFile , StringComparison.OrdinalIgnoreCase)) exeFile.source += 50;
             return exeFile;
         }
+        //проверяет на исключение в названии файла
         static public ScanExeFile IsContains(this ScanExeFile exeFile)
         {
             string[] unwantedWords =

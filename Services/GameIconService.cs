@@ -9,6 +9,7 @@ namespace GreenSteam.Services
 {
     class GameIconService
     {
+        //вытаскиваем с  ехе  иконку и конвертируем в png
         static public string? ExtractAndSaveIcon(string ExePath)
         {
             try
@@ -27,7 +28,8 @@ namespace GreenSteam.Services
                     return iconPath;
                 }
             } catch(IOException ex) { return null; }
-            
+            catch (Exception ex) { return null; }
+
         }
     }
 }
