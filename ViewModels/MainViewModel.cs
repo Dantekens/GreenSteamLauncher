@@ -17,12 +17,16 @@ namespace GreenSteam.ViewModels
         public ICommand ViewFavoritGame { get; }
         public ICommand ViewAllGame { get; }
         public ICommand FavoriteCommand { get; }
+        public ICommand ExportGameFromJson {  get; }
+        public ICommand ImportGameFromJson { get; }
 
 
         public LibraryViewModel Library { get; set; } = new(); 
         public NavigationDrawerViewModel Navigation { get; set; } = new();
         public MainViewModel()
         {
+            ImportGameFromJson = new RelayCommand(ImportGameFromJson_Click);
+            ExportGameFromJson = new RelayCommand(ExportGameFromJson_Click);
             FavoriteCommand = new RelayCommand(Favorite_Click);
             ViewFavoritGame = new RelayCommand(ViewFavoritGame_Click);
             ViewAllGame = new RelayCommand(ViewAllGame_Click);
@@ -34,11 +38,46 @@ namespace GreenSteam.ViewModels
         public int GamesCount => Library._ListAllGame?.Count ?? 0;
         
         public int FavoriteGamesCount => Library._ListAllGame.Count(game => game.IsFavorit);
-        
-        
 
 
+        private async void ExportGameFromJson_Click(object? parameter)
+        {
+            var dialog = new SaveFileDialog
+            {
+                Filter = "Программы (*.json)|*.json",
+                Title = "Выберите джсон для экспорта"
+            };
+            if (dialog.ShowDialog() != true) return;
 
+            GameScannerService scan = new GameScannerService();
+            await scan.ExportListGame(dialog.FileName,Library._ListAllGame.ToList());
+        }
+
+        private async void ImportGameFromJson_Click(object? parameter)
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = "Программы (*.json)|*.json",
+                Title = "Выберите джсон для импорта"
+            };
+            if (dialog.ShowDialog() != true) return;
+
+            GameScannerService scan = new GameScannerService();
+            AddGameFromCollection(await scan.ImportListGame(dialog.FileName));
+        }
+        private void AddGameFromCollection(List<Game>? games)
+        {
+            if (games is null) return;
+            Library._ListAllGame.Clear();
+
+            foreach (Game game in games)
+            {
+                Library._ListAllGame.Add(game);
+            }
+            isDowlGame = false;
+            OnPropertyChanged(nameof(GamesCount));
+            Library._GameView.Refresh();
+        }
         private async void InitGameDirectory_Click(object? parameter)
         {
             var dialog = new OpenFolderDialog
@@ -50,24 +89,17 @@ namespace GreenSteam.ViewModels
 
             isDowlGame = true;
             GameScannerService scan = new GameScannerService();
-            List<Game>? scannedGames = await Task.Run(() => scan.ScanningDirectory(dialog.FolderName));
+          
+            AddGameFromCollection(await Task.Run(() => scan.ScanningDirectory(dialog.FolderName)));
 
-            Library._ListAllGame.Clear();
 
-            foreach (Game game in scannedGames)
-            {
-                Library._ListAllGame.Add(game);
-            }
-            isDowlGame = false;
-            OnPropertyChanged(nameof(GamesCount));
-            Library._GameView.Refresh();
         }
         private async void InitGame_Click(object? parameter)
         {
 
             var dialog = new OpenFileDialog
             {
-                Title = "Выберете папку",
+                Title = "Выберете фаил",
                 CheckPathExists = false,
                 CheckFileExists = false,
                 Filter = "Программы (*.exe)|*.exe",

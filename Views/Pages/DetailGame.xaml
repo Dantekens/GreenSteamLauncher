@@ -16,10 +16,10 @@
             <Image DockPanel.Dock="Left" Source="{Binding SelectGame.PathIcon}" Height="80" Width="80" Margin="10"/>
             <TextBlock DockPanel.Dock="Left" Foreground="{StaticResource TextBlock.Static.Foreground}" 
                VerticalAlignment="Center" Margin="5,0" FontSize="20"  Text="{Binding SelectGame.Name}"/>
-            <Button Style="{StaticResource CustomStandartButton}" Command="{Binding CloseDetailViewCommand}" DockPanel.Dock="Right" Content="@" Width="20" Height="20" Margin="0,0,15,0"/>
+            <Button Style="{StaticResource CustomStandartButton}" Command="{Binding CloseDetailViewCommand}" DockPanel.Dock="Right" Content="✕" Width="20" Height="20" Margin="0,0,15,0"/>
         </DockPanel>
         <StackPanel Grid.Row="1" >
-            <Button Style="{StaticResource GameButton}" Width="auto" Height="auto" Command="{Binding StartGameCommand}" CommandParameter="{Binding SelectGame }" Content="Играть" Margin="8" FontSize="30" />
+            <Button Style="{StaticResource GameButton}" Width="auto" Height="auto" Command="{Binding StartGameCommand}" CommandParameter="{Binding SelectGame }" Content="Играть" Margin="8" FontSize="25" />
             <Grid Margin="6,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="100"/>

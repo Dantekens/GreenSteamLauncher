@@ -9,7 +9,7 @@
         xmlns:vm="clr-namespace:GreenSteam.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="750" Width="1200"
-        WindowStyle="None" >
+        WindowStyle="None" Icon="/resorse/images/Logo.png" >
     <Window.DataContext>
         <vm:MainViewModel/>
     </Window.DataContext>

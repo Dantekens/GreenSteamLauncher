@@ -87,6 +87,42 @@
                     </Viewbox>
                     <TextBlock Text="Добавить игру" VerticalAlignment="Center"/>
                 </StackPanel>
+                
+            </Button>
+            <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.ImportGameFromJson, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <Viewbox Width="20" Height="20" Margin="14,0,12,0" VerticalAlignment="Center">
+                        <Canvas Width="24" Height="24">
+                            <Path Data="M7,3 Q5,3 5,5 V9.5 Q5,12 3,12 Q5,12 5,14.5 V19 Q5,21 7,21 M17,3 Q19,3 19,5 V9.5 Q19,12 21,12 Q19,12 19,14.5 V19 Q19,21 17,21 M12,7 V17 M9,14 L12,17 L15,14"
+                                      Stroke="#83E83D"
+                                      StrokeThickness="1.8"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Fill="Transparent"/>      
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="Импорт " VerticalAlignment="Center"/>
+                </StackPanel>
+
+            </Button>
+            <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.ExportGameFromJson, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <Viewbox Width="20" Height="20" Margin="14,0,12,0" VerticalAlignment="Center">
+                        <Canvas Width="24" Height="24">
+                            <Path Data="M7,3 Q5,3 5,5 V9.5 Q5,12 3,12 Q5,12 5,14.5 V19 Q5,21 7,21 M17,3 Q19,3 19,5 V9.5 Q19,12 21,12 Q19,12 19,14.5 V19 Q19,21 17,21 M12,17 V7 M9,10 L12,7 L15,10"
+                                  Stroke="#83E83D"
+                                  StrokeThickness="1.8"
+                                  StrokeLineJoin="Round"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  Fill="Transparent"/>
+                        </Canvas>
+                    </Viewbox>
+                   
+                    <TextBlock Text="Экспорт" VerticalAlignment="Center"/>
+                </StackPanel>
+
             </Button>
         </StackPanel>
 

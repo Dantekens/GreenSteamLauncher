@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection.PortableExecutable;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 
 namespace GreenSteam.Services
 {
@@ -126,6 +128,29 @@ namespace GreenSteam.Services
            
             games = BestFile?.Where(filter).ToList();
             return true;
+        }
+        public async Task<List<Game>?> ImportListGame(string pathJson)
+        {
+            if (!File.Exists(pathJson)) { return null; }
+            using (var stream = File.OpenRead(pathJson))
+            {
+                return await JsonSerializer.DeserializeAsync<List<Game>>(stream);
+            }
+            
+        }
+        public async Task<bool> ExportListGame(string pathJson,List<Game> games)
+        {
+            
+            using (var stream = File.Create(pathJson))
+            {
+                await JsonSerializer.SerializeAsync(stream, games,new JsonSerializerOptions
+                 {
+                     WriteIndented = true,
+                     Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                 });
+                return true;
+            }
+
         }
         //берем метаданные  майла (доп инфу)
         public FileVersionInfo getDataInfoFile(string path) => FileVersionInfo.GetVersionInfo(path);
