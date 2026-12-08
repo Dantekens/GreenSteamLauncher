@@ -26,7 +26,7 @@ namespace GreenSteam.ViewModels
 
         public LibraryViewModel()
         {
-           // SearchGameCommand = new RelayCommand(SearchGame_Click);
+           
             StartGameCommand = new RelayCommand(StartGame_Click);
              CloseDetailViewCommand = new RelayCommand(CloseDetailGame_Click);
             
@@ -82,31 +82,40 @@ namespace GreenSteam.ViewModels
         {
             if(parameter is Game game)
             {
-                if (Path.Exists(game.Path) && Path.Exists(Path.GetDirectoryName(game.Path)))
-                {
-                    try
-                    {
-                        Process.Start(new ProcessStartInfo
-                        {
-                            FileName = game.Path,
-                            WorkingDirectory = Path.GetDirectoryName(game.Path),
-                            UseShellExecute = true
-                        });
-                    }
-                    catch(Win32Exception ex)
-                    {
-                        MessageBox.Show(ex.Message,"Error",MessageBoxButton.OK,MessageBoxImage.Error);
-                    }
-                   
-                }
-                else
-                {
-                    MessageBox.Show("Ненайден фаил или директория", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                
+               if(game.PathLocal != null && File.Exists(game.PathLocal)) Start(game.PathLocal);
+               else Start(game.Path);
+
 
             }
             
+        }
+        private void Start(string pathExe)
+        {
+            if (Path.Exists(pathExe) && Path.Exists(Path.GetDirectoryName(pathExe)))
+            {
+                try
+                {
+                    Process.Start(new ProcessStartInfo
+                    {
+                        FileName = pathExe,
+                        WorkingDirectory = Path.GetDirectoryName(pathExe),
+                        UseShellExecute = true
+                    });
+                }
+                catch (Win32Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("сеть была закрыта или фаил удален", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+            }
+            else
+            {
+                MessageBox.Show("Ненайден фаил или директория", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
     }

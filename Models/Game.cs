@@ -11,6 +11,7 @@ namespace GreenSteam.Models
         public bool _isFavorit;
         public string Name { get; set; }
         public string Path { get; set; }
+        public string PathLocal { get; set; }
         public string PathIcon { get; set; }
         public bool IsFavorit 
         {

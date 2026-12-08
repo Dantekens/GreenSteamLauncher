@@ -53,6 +53,7 @@
                                 <TextBlock Text="{Binding Path}" FontSize="10" Foreground="{StaticResource TextBox.Static.V2.Foreground}"/>
 
                             </StackPanel>
+                            <Button DockPanel.Dock="Right" Width="100" Margin="10,6" Content="скачать"  CommandParameter="{Binding}" Command="{Binding DataContext.CloneDirectoryGame,RelativeSource={RelativeSource AncestorType=Window}}"  Style="{StaticResource GameButton}" />
                             <Button DockPanel.Dock="Right" Width="100" Margin="10,6" Content="Играть"  CommandParameter="{Binding}" Command="{Binding DataContext.StartGameCommand,RelativeSource={RelativeSource AncestorType=ListBox}}"  Style="{StaticResource GameButton}" />
                         </DockPanel>
 

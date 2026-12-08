@@ -55,22 +55,39 @@
 
         
         <StackPanel Grid.Row="1" VerticalAlignment="Top">
+            <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.AddGameFromDirectorysCommand, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <Viewbox Width="20" Height="20" Margin="14,0,12,0" VerticalAlignment="Center">
+                        <Canvas Width="24" Height="24">
+                            <Path Data="M6,2.5 H10.5 L13,5 H21 Q23,5 23,7 V10.5 M20,10 V8.5 Q20,7 18.5,7 H11 L8.5,4.5 H3.5 Q2,4.5 2,6 V19 Q2,21 4,21 H10 M19,15 A4,4 0 1 1 11,15 A4,4 0 1 1 19,15 M18,18 L22,22"
+                                    Stroke="#83E83D"
+                                    StrokeThickness="1.8"
+                                    StrokeLineJoin="Round"
+                                    StrokeStartLineCap="Round"
+                                    StrokeEndLineCap="Round"
+                                    Fill="Transparent"/>
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="Сканировать папки" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
             <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.AddGameFromDirectoryCommand, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <Viewbox Width="20" Height="20" Margin="14,0,12,0" VerticalAlignment="Center">
                         <Canvas Width="24" Height="24">
                             <Path Data="M22,10 V8 Q22,6 20,6 H12 L9,3 H4 Q2,3 2,5 V19 Q2,21 4,21 H10 M19,15 A4,4 0 1 1 11,15 A4,4 0 1 1 19,15 M18,18 L22,22"
-                              Stroke="#83E83D"
-                              StrokeThickness="1.8"
-                              StrokeLineJoin="Round"
-                              StrokeStartLineCap="Round"
-                              StrokeEndLineCap="Round"
-                              Fill="Transparent"/>
+                               Stroke="#83E83D"
+                               StrokeThickness="1.8"
+                               StrokeLineJoin="Round"
+                               StrokeStartLineCap="Round"
+                               StrokeEndLineCap="Round"
+                               Fill="Transparent"/>
                         </Canvas>
                     </Viewbox>
                     <TextBlock Text="Сканировать папку" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
+
 
             <Button Style="{StaticResource DialogButtonStyle}" Command="{Binding DataContext.AddGameCommand, RelativeSource={RelativeSource AncestorType=Window}}" Width="220" Height="40" HorizontalContentAlignment="Left">
                 <StackPanel Orientation="Horizontal">

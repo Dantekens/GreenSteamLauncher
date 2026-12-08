@@ -45,7 +45,7 @@ namespace GreenSteam.Services
         {
            
             string nameFile = Path.GetFileNameWithoutExtension(exeFile.pathExe); 
-            if (string.Equals(exeFile.nameParent,nameFile , StringComparison.OrdinalIgnoreCase)) exeFile.source += 50;
+            if (string.Equals(exeFile.nameParent,nameFile , StringComparison.OrdinalIgnoreCase)) exeFile.source += 30;
             return exeFile;
         }
         //проверяет на исключение в названии файла
@@ -60,7 +60,8 @@ namespace GreenSteam.Services
                                         "updater",
                                         "crashreporter",
                                         "vcredist",
-                                        "dxsetup"
+                                        "dxsetup",
+                                        "script"
                                     };
             string nameExe = Path.GetFileNameWithoutExtension(exeFile.pathExe);
             if (unwantedWords.Any(word => nameExe.Contains(word, StringComparison.OrdinalIgnoreCase))) exeFile.source -= 100;
